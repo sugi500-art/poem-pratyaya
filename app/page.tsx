@@ -108,11 +108,13 @@ export default function HomePage() {
         setLoading(true)
         setError(null)
 
-        // 1. monthly_curations テーブルから最新のアドバイザー推薦データを取得
+        // 1. monthly_curations テーブルから最新年月のアドバイザー推薦データのみを取得（先月分を混ぜない）
         const { data: curationsData, error: curationError } = await supabase
           .from('monthly_curations')
           .select(`
             id,
+            year,
+            month,
             curator_name,
             curation_comment,
             updated_at,
@@ -130,11 +132,14 @@ export default function HomePage() {
           `)
           .order('year', { ascending: false })
           .order('month', { ascending: false })
-          .limit(3)
+          .limit(10)
 
         if (!curationError && curationsData && curationsData.length > 0) {
+          const latestYear = curationsData[0].year
+          const latestMonth = curationsData[0].month
+
           const formattedCurations: Poem[] = curationsData
-            .filter((c: any) => c.poems)
+            .filter((c: any) => c.poems && c.year === latestYear && c.month === latestMonth)
             .map((c: any) => ({
               id: c.poems.id,
               title: c.poems.title,
