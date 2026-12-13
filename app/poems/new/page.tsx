@@ -277,7 +277,7 @@ function NewPoemFormInner() {
         // --- 既存作品の更新 (UPDATE) ---
         const updatePayload: any = {
           title: title.trim(),
-          content: content.trim(),
+          content: content.trimEnd(),
           writing_mode: writingMode,
           audio_url: audioUrl.trim() || null,
           status: targetStatus,
@@ -317,7 +317,7 @@ function NewPoemFormInner() {
           .insert({
             author_id: user.id,
             title: title.trim(),
-            content: content.trim(),
+            content: content.trimEnd(),
             writing_mode: writingMode,
             audio_url: audioUrl.trim() || null,
             status: targetStatus,
@@ -829,7 +829,3 @@ export default function NewPoemForm() {
     </Suspense>
   )
 }
-
-
-
-

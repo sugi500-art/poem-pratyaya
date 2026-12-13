@@ -538,10 +538,11 @@ export default function PoemDetailClient({ poemId }: { poemId: string }) {
           {viewWritingMode === 'vertical' ? (
             <div className="w-full overflow-x-auto py-8 px-4 flex justify-end">
               <div
-                className="text-justify h-[55vh] md:h-[65vh] overflow-x-auto overflow-y-hidden pr-6 pl-12 py-4 whitespace-pre-wrap font-serif text-lg leading-loose tracking-widest text-[#1A1F2C] dark:text-stone-100 border-r border-[#F0EBE1] dark:border-stone-800"
+                className="h-[55vh] md:h-[65vh] overflow-x-auto overflow-y-hidden pr-6 pl-12 py-4 whitespace-pre-wrap font-serif text-lg leading-loose tracking-widest text-[#1A1F2C] dark:text-stone-100 border-r border-[#F0EBE1] dark:border-stone-800"
                 style={{
                   writingMode: 'vertical-rl',
                   WebkitWritingMode: 'vertical-rl',
+                  textOrientation: 'mixed',
                 }}
               >
                 {poem.content}
@@ -549,7 +550,7 @@ export default function PoemDetailClient({ poemId }: { poemId: string }) {
             </div>
           ) : (
             <div className="max-w-2xl mx-auto py-8 px-4">
-              <div className="whitespace-pre-wrap font-serif text-lg leading-relaxed tracking-wider text-[#1A1F2C] dark:text-stone-100 text-justify space-y-4">
+              <div className="whitespace-pre-wrap font-serif text-lg leading-relaxed tracking-wider text-[#1A1F2C] dark:text-stone-100 space-y-4">
                 {poem.content}
               </div>
             </div>
